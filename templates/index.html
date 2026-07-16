@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ідеї подарунків</title>
+</head>
+<body>
+
+    <h1>Ідеї подарунків</h1>
+
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for msg in messages %}
+                    <li>{{ msg }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+
+    <h2>Додати подарунок</h2>
+    <form method="POST">
+        <input type="text" name="gift" placeholder="Введіть подарунок">
+        <button type="submit">Додати</button>
+    </form>
+
+
+    <h2>Пошук подарунка</h2>
+    <form method="GET">
+        <input type="text" name="search" placeholder="Пошук">
+        <button type="submit">Знайти</button>
+    </form>
+
+    {% if result %}
+        <p><strong>{{ result }}</strong></p>
+    {% endif %}
+
+
+    <h2>Список подарунків</h2>
+    <ul>
+        {% for g in gifts %}
+            <li>{{ g }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
